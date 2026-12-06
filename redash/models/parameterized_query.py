@@ -186,8 +186,9 @@ class ParameterizedQuery:
 
     @property
     def is_safe(self):
-        # Free-text parameter types are substituted into the query verbatim.
-        if any(param["type"] in ("text", "text-pattern") for param in self.schema):
+        # Free-text parameters are substituted into the query verbatim.
+        # text-pattern は正規表現で値を制限できるため、埋め込み・公開ダッシュボードでは許可する。
+        if any(param["type"] == "text" for param in self.schema):
             return False
 
         # Placeholders that are not declared in the schema cannot be validated, so

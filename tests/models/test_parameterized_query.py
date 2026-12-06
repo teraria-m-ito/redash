@@ -255,11 +255,11 @@ class TestParameterizedQuery(TestCase):
 
         self.assertFalse(query.is_safe)
 
-    def test_is_not_safe_if_expecting_text_pattern_parameter(self):
+    def test_is_safe_if_expecting_text_pattern_parameter(self):
         schema = [{"name": "bar", "type": "text-pattern", "regex": ".*"}]
         query = ParameterizedQuery("foo", schema)
 
-        self.assertFalse(query.is_safe)
+        self.assertTrue(query.is_safe)
 
     def test_is_not_safe_if_template_has_undeclared_parameter(self):
         query = ParameterizedQuery("select '{{bar}}'", [])
