@@ -50,6 +50,10 @@
 .parameter-container {
   position: relative;
 
+  .parameter-block[data-test*="_hidden"] {
+    display: none !important;
+  }
+
   &.sortable-container {
     padding: 0 4px 4px 0;
   }
