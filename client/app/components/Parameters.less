@@ -50,10 +50,6 @@
 .parameter-container {
   position: relative;
 
-  .parameter-block[data-test*="_hidden"] {
-    display: none !important;
-  }
-
   &.sortable-container {
     padding: 0 4px 4px 0;
   }
@@ -117,4 +113,9 @@
       box-shadow: 0 0 0 1px white, -1px 1px 0 1px #5d6f7d85;
     }
   }
+}
+
+// iframe embed (/embed/...) 表示時のみ *_hidden パラメータを非表示
+.embed__vis .parameter-container .parameter-block[data-test*="_hidden"] {
+  display: none !important;
 }
